@@ -1,0 +1,15 @@
+HANDLEIDING.txt
+Installeer op TV-pc.bat
+Nu bijwerken.bat
+Start TV.bat
+instellingen.js
+systeem/bestanden.txt
+systeem/bijwerken.ps1
+systeem/fonts/montserrat-latin-600-normal.woff2
+systeem/fonts/montserrat-latin-700-normal.woff2
+systeem/fonts/open-sans-latin-400-normal.woff2
+systeem/fonts/open-sans-latin-600-normal.woff2
+systeem/index.html
+systeem/start-tv.ps1
+systeem/verborgen.vbs
+systeem/versie.txt

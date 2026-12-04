@@ -60,42 +60,44 @@ function Eerste($html, $patroon) {
 }
 
 
-# 0. Nieuwe versie van de presentatie ophalen (GitHub), max 1x per 6 uur
-$Repo = 'https://raw.githubusercontent.com/semduineveld342-ctrl/vrielink-tv/main'
-$Zip  = 'https://github.com/semduineveld342-ctrl/vrielink-tv/archive/refs/heads/main.zip'
+# 0. Nieuwe versie van de presentatie ophalen (GitHub, met reserve-adres), max 1x per uur
+$Bronnen = @(
+    'https://raw.githubusercontent.com/semduineveld342-ctrl/vrielink-tv/main',
+    'https://cdn.jsdelivr.net/gh/semduineveld342-ctrl/vrielink-tv@main'
+)
 $Stempel = Join-Path $Data 'laatste-updatecheck.txt'
 $Wortel = Split-Path -Parent $Map
 try {
     $nodig = $true
-    if (Test-Path $Stempel) { $nodig = ((Get-Date) - (Get-Item $Stempel).LastWriteTime).TotalHours -ge 6 }
+    if (Test-Path $Stempel) { $nodig = ((Get-Date) - (Get-Item $Stempel).LastWriteTime).TotalMinutes -ge 50 }
     if ($nodig) {
         Set-Content $Stempel (Get-Date -Format 'yyyy-MM-dd HH:mm')
-        $online = (Haal ($Repo + '/systeem/versie.txt')).Trim()
         $lokaal = ''
         if (Test-Path (Join-Path $Map 'versie.txt')) { $lokaal = ([IO.File]::ReadAllText((Join-Path $Map 'versie.txt'))).Trim() }
+        $online = ''; $bron = ''
+        foreach ($b in $Bronnen) {
+            try { $online = (Haal ($b + '/systeem/versie.txt?t=' + (Get-Date -Format 'yyyyMMddHHmm'))).Trim(); $bron = $b; break } catch { }
+        }
         if ($online -and $online -ne $lokaal -and $online -match '^[0-9.-]+$') {
-            Schrijf-Log ('Nieuwe versie gevonden: ' + $online + ' (was ' + $lokaal + ')')
+            Schrijf-Log ('Nieuwe versie gevonden: ' + $online + ' (was ' + $lokaal + ') via ' + $bron)
             $tmp = Join-Path $env:TEMP 'vrielinktv-update'
             if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
             New-Item -ItemType Directory -Force -Path $tmp | Out-Null
-            Download $Zip (Join-Path $tmp 'update.zip')
-            Add-Type -AssemblyName System.IO.Compression.FileSystem
-            [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $tmp 'update.zip'), (Join-Path $tmp 'uit'))
-            $nieuw = Get-ChildItem (Join-Path $tmp 'uit') -Directory | Select-Object -First 1
-            if ($nieuw -and (Test-Path (Join-Path $nieuw.FullName 'systeem\index.html')) -and (Test-Path (Join-Path $nieuw.FullName 'instellingen.js'))) {
+            $lijst = (Haal ($bron + '/systeem/bestanden.txt')) -split "`r?`n" | Where-Object { $_ -match '^[A-Za-z0-9 ._/-]+$' -and $_ -notmatch '\.\.' }
+            foreach ($rel in $lijst) {
+                $doelpad = Join-Path $tmp ($rel -replace '/','\')
+                New-Item -ItemType Directory -Force -Path (Split-Path -Parent $doelpad) | Out-Null
+                Download ($bron + '/' + ($rel -replace ' ','%20')) $doelpad
+            }
+            if ((Test-Path (Join-Path $tmp 'systeem\index.html')) -and (Test-Path (Join-Path $tmp 'systeem\bijwerken.ps1')) -and (Test-Path (Join-Path $tmp 'instellingen.js'))) {
                 # reservekopie van de huidige versie
                 $reserve = Join-Path $Wortel 'reserve-vorige-versie'
                 if (Test-Path $reserve) { Remove-Item $reserve -Recurse -Force }
                 New-Item -ItemType Directory -Force -Path $reserve | Out-Null
                 Copy-Item (Join-Path $Wortel 'instellingen.js') $reserve -Force
                 Get-ChildItem $Map -File | Copy-Item -Destination $reserve -Force
-                # nieuwe bestanden erover (gegevens/foto's blijven staan)
-                Copy-Item (Join-Path $nieuw.FullName 'instellingen.js') $Wortel -Force
-                Get-ChildItem (Join-Path $nieuw.FullName '*') -File -Include *.bat,*.txt | Copy-Item -Destination $Wortel -Force
-                Get-ChildItem (Join-Path $nieuw.FullName 'systeem') -File | Copy-Item -Destination $Map -Force
-                if (Test-Path (Join-Path $nieuw.FullName 'systeem\fonts')) {
-                    Copy-Item (Join-Path $nieuw.FullName 'systeem\fonts\*') (Join-Path $Map 'fonts') -Force
-                }
+                # nieuwe bestanden erover (gegevens en foto's blijven staan)
+                Copy-Item (Join-Path $tmp '*') $Wortel -Recurse -Force
                 Get-ChildItem $Wortel -Recurse -File -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
                 Schrijf-Log ('Bijgewerkt naar versie ' + $online)
             } else { Schrijf-Log 'Update onvolledig, niet toegepast' }

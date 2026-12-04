@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Vrielink TV</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;src:url(fonts/open-sans-latin-600-normal.woff2) format("woff2")}
+:root{--blauw:#0B2236;--oranje:#F59C00;--grijs:#EEF0F2;--tekst2:#5B6773}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;background:#fff;color:var(--blauw);
+  font-family:"Open Sans",Arial,sans-serif;overflow:hidden;transform-origin:center center}
+.dia{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.dia.aan{opacity:1}
+/* foto */
+.foto{position:absolute;left:0;top:0;width:1080px;overflow:hidden;background:var(--grijs)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.0);
+  transition:opacity 1.4s ease, transform 9s linear}
+.foto img.aan{opacity:1;transform:scale(1.06)}
+.stippen{position:absolute;left:80px;bottom:36px;display:flex;gap:12px}
+.stippen i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
+.stippen i.aan{background:#fff}
+.lint{position:absolute;left:0;top:96px;background:var(--oranje);color:#fff;font:700 34px/1 Montserrat,Arial;
+  padding:22px 40px 22px 80px;letter-spacing:.3px}
+.lint.grijs{background:var(--blauw)}
+/* tekstpaneel */
+.paneel{position:absolute;left:0;right:0;bottom:0;padding:0 80px}
+.plaats{font:600 34px/1 "Open Sans",Arial;color:var(--oranje);margin-bottom:18px}
+h1{font:700 84px/1.04 Montserrat,Arial;letter-spacing:-1px}
+.prijs{font:600 50px/1.1 Montserrat,Arial;margin-top:26px}
+.prijs small{font:400 32px "Open Sans",Arial;color:var(--tekst2);margin-left:10px}
+.kenmerken{font:400 34px/1.3 "Open Sans",Arial;color:var(--tekst2);margin-top:22px}
+.kenmerken b{font-weight:400;color:var(--oranje);margin:0 14px}
+.voet{position:absolute;left:80px;right:80px;bottom:0;height:150px;border-top:2px solid var(--grijs);
+  display:flex;align-items:center;justify-content:space-between}
+.voet img{height:78px}
+.voet .tekstlogo{font:700 40px Montserrat,Arial}
+.voet span{font:400 28px "Open Sans",Arial;color:var(--tekst2)}
+/* project */
+.lijst{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:40px}
+.lijst.een{grid-template-columns:1fr}
+.unit{display:flex;align-items:center;gap:18px;padding:19px 0;border-bottom:2px solid var(--grijs);font:600 30px/1.2 "Open Sans",Arial}
+.een .unit{font-size:36px;padding:26px 0}
+.unit .stip{width:20px;height:20px;border-radius:50%;flex:none;background:var(--blauw)}
+.unit .adr{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .st{font-weight:400;color:var(--tekst2);white-space:nowrap}
+.unit.vov .stip{background:var(--oranje)} .unit.vov .st{color:#B36F00}
+.unit.weg .stip{background:#C4CAD0} .unit.weg .adr{color:#9AA3AC;text-decoration:line-through;text-decoration-thickness:2px}
+.unit.weg .st{color:#9AA3AC}
+.unit.ovr .stip{background:#fff;border:3px solid var(--blauw)}
+.samenvatting{font:600 36px/1.2 "Open Sans",Arial;margin-top:22px;color:var(--blauw)}
+.samenvatting em{font-style:normal;color:var(--oranje)}
+.legenda{display:flex;gap:36px;margin-top:26px;font:400 26px "Open Sans",Arial;color:var(--tekst2)}
+.legenda i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;vertical-align:-1px}
+/* zwart */
+#zwart{position:fixed;inset:0;background:#000;display:none;z-index:9}
+#leeg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;font:600 40px Montserrat,Arial}
+#leeg img{width:520px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="leeg"><img src="data/logo.png" onerror="this.remove()"><div>Aanbod wordt geladen…</div></div></div>
+<div id="zwart"></div>
+<script src="../instellingen.js"></script>
+<script src="data/woningen.js"></script>
+<script>
+(function(){
+var C = window.INSTELLINGEN || {};
+var D = window.WONINGEN || {woningen:[]};
+var stage = document.getElementById('stage');
+var zwart = document.getElementById('zwart');
+var DAGEN = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+var heeftLogo = !!D.logo;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* ---- schaal + draaien ---- */
+function schaal(){
+  var rot = +C.schermDraaien||0, w=innerWidth, h=innerHeight;
+  var zij = (rot===90||rot===270);
+  var s = zij ? Math.min(w/1920,h/1080) : Math.min(w/1080,h/1920);
+  stage.style.transform='translate(-50%,-50%) rotate('+rot+'deg) scale('+s+')';
+}
+addEventListener('resize',schaal); schaal();
+
+/* ---- status ---- */
+function status(w){
+  var m = (C.handmatigeStatus||{})[w.slug];
+  var s = (m||w.status||'').toLowerCase();
+  if (s.indexOf('verborgen')>=0) return 'verborgen';
+  if (s.indexOf('voorbehoud')>=0 || s==='verkocht o.v.' || s==='vov' || w.statusKlasse==='vov' && !m) return 'vov';
+  if (s.indexOf('verkocht')>=0) return 'verkocht';
+  if (s.indexOf('beschikbaar')>=0 || s.indexOf('te koop')>=0) return 'beschikbaar';
+  return 'overig';
+}
+function prijs(p){
+  p = (p||'').replace(/^(Vraagprijs|Koopsom|Koopprijs)\s*/i,'');
+  var m = p.match(/^(.*?)(\s+(k\.k\.|v\.o\.n\.))?$/i);
+  return {bedrag:m?m[1]:p, cond:m&&m[3]?m[3]:''};
+}
+function kort(p){ return prijs(p).bedrag; }
+
+/* ---- dia's opbouwen ---- */
+var perSlug = {}; D.woningen.forEach(function(w){perSlug[w.slug]=w;});
+var inProject = {};
+var projecten = (C.projecten||[]).map(function(p){
+  var units = (p.woningen||[]).map(function(s){inProject[s]=1; return perSlug[s];}).filter(Boolean)
+    .filter(function(w){return status(w)!=='verborgen';});
+  return {p:p, units:units};
+}).filter(function(x){return x.units.length;});
+
+var woningen = D.woningen.filter(function(w){
+  if (inProject[w.slug]) return false;
+  var s = status(w);
+  if (!w.fotos || !w.fotos.length) return false;
+  if (s==='beschikbaar') return C.toonBeschikbaar!==false;
+  if (s==='vov') return C.toonVerkochtOnderVoorbehoud!==false;
+  if (s==='verkocht') return !!C.toonVerkocht;
+  return false;
+});
+
+var fotosPer = Math.max(1, +C.fotosPerWoning||3);
+var fotoSec = Math.max(2, +C.secondenPerFoto||4);
+var projSec = Math.max(5, +C.secondenPerProject||16);
+var naElke = Math.max(1, +C.projectNaElke||3);
+
+var volgorde = [], pi = 0;
+woningen.forEach(function(w,i){
+  volgorde.push({type:'woning', w:w});
+  if ((i+1)%naElke===0 && projecten.length) volgorde.push({type:'project', x:projecten[pi++ % projecten.length]});
+});
+if (!woningen.length) projecten.forEach(function(x){volgorde.push({type:'project',x:x});});
+/* elk project minstens 1x per ronde */
+while (projecten.length && pi < projecten.length) volgorde.push({type:'project', x:projecten[pi++]});
+
+function voet(){
+  return '<div class="voet">'+(heeftLogo?'<img src="data/logo.png">':'<div class="tekstlogo">Vrielink Makelaars</div>')+
+    '<span>vrielinkmakelaars.nl</span></div>';
+}
+function fotoBlok(fotos, hoogte, extra){
+  return '<div class="foto" style="height:'+hoogte+'px">'+fotos.map(function(f){return '<img src="'+esc(f)+'">';}).join('')+
+    (fotos.length>1?'<div class="stippen">'+fotos.map(function(){return '<i></i>';}).join('')+'</div>':'')+(extra||'')+'</div>';
+}
+
+function maakWoning(w){
+  var s = status(w), pr = prijs(w.prijs);
+  var lint = s==='vov' ? '<div class="lint">Verkocht onder voorbehoud</div>' : s==='verkocht' ? '<div class="lint grijs">Verkocht</div>' : '';
+  var k = [];
+  if (w.woonopp && w.woonopp!=='0 m²') k.push(w.woonopp);
+  if (w.slaapkamers) k.push(w.slaapkamers+(w.slaapkamers==='1'?' slaapkamer':' slaapkamers'));
+  if (w.bouwjaar) k.push('bouwjaar '+w.bouwjaar);
+  return fotoBlok(w.fotos.slice(0,fotosPer), 1300, lint) +
+    '<div class="paneel" style="top:1375px">'+
+      '<div class="plaats">'+esc(w.plaats)+'</div>'+
+      '<h1'+(w.titel.length>18?' style="font-size:68px"':'')+'>'+esc(w.titel)+'</h1>'+
+      (w.prijs?'<div class="prijs">'+esc(pr.bedrag)+(pr.cond?'<small>'+esc(pr.cond)+'</small>':'')+'</div>':'')+
+      '<div class="kenmerken">'+k.map(esc).join('<b>·</b>')+'</div>'+
+    '</div>'+voet();
+}
+
+function maakProject(x){
+  var p = x.p, units = x.units;
+  var n = {beschikbaar:0,vov:0,verkocht:0,overig:0};
+  units.forEach(function(w){n[status(w)]++;});
+  var fotos = [];
+  units.forEach(function(w){ if (fotos.length<fotosPer && w.fotos && w.fotos[0]) fotos.push(w.fotos[0]); });
+  var een = units.length<=5;
+  var hoogte = een ? 900 : 780;
+  var rijen = units.map(function(w){
+    var s = status(w), cls = s==='vov'?'vov':s==='verkocht'?'weg':s==='overig'?'ovr':'';
+    var rechts = s==='beschikbaar' ? kort(w.prijs) : s==='vov' ? 'Verkocht o.v.' : s==='verkocht' ? 'Verkocht' : 'Op aanvraag';
+    return '<div class="unit '+cls+'"><i class="stip"></i><span class="adr">'+esc(w.titel)+'</span><span class="st">'+esc(rechts)+'</span></div>';
+  }).join('');
+  var vrij = n.beschikbaar;
+  var sam = vrij ? 'Nog <em>'+vrij+' van '+units.length+'</em> '+(units.length===1?'woning':'woningen')+' beschikbaar'
+                 : (n.overig===units.length ? 'Informeer naar de mogelijkheden' : 'Alle woningen zijn verkocht');
+  return fotoBlok(fotos, hoogte, p.label?'<div class="lint grijs">'+esc(p.label)+'</div>':'') +
+    '<div class="paneel" style="top:'+(hoogte+60)+'px">'+
+      '<div class="plaats">'+esc(p.plaats||'')+(p.regel?'<span style="color:#5B6773;font-weight:400"> · '+esc(p.regel)+'</span>':'')+'</div>'+
+      '<h1 style="font-size:'+(p.naam.length>20?72:84)+'px">'+esc(p.naam)+'</h1>'+
+      '<div class="samenvatting">'+sam+'</div>'+
+      '<div class="lijst'+(een?' een':'')+'">'+rijen+'</div>'+
+    '</div>'+voet();
+}
+
+/* ---- afspelen ---- */
+var huidig = null, idx = -1, timers = [];
+function wis(){ timers.forEach(clearTimeout); timers=[]; }
+
+function speel(){
+  if (!volgorde.length){ setTimeout(function(){location.reload();},60000); return; }
+  wis();
+  idx = (idx+1) % volgorde.length;
+  var item = volgorde[idx];
+  var el = document.createElement('div');
+  el.className='dia';
+  el.innerHTML = item.type==='woning' ? maakWoning(item.w) : maakProject(item.x);
+  stage.appendChild(el);
+  var imgs = [].slice.call(el.querySelectorAll('.foto img'));
+  var stip = [].slice.call(el.querySelectorAll('.stippen i'));
+  imgs.forEach(function(im){ im.onerror=function(){ im.setAttribute('data-kapot','1'); }; });
+  var duur = item.type==='woning' ? fotoSec*1000 : Math.round(projSec*1000/Math.max(1,imgs.length));
+  var f = 0;
+  function toon(k){
+    imgs.forEach(function(im,j){ im.classList.toggle('aan', j===k); });
+    stip.forEach(function(s,j){ s.classList.toggle('aan', j===k); });
+  }
+  toon(0);
+  requestAnimationFrame(function(){ el.classList.add('aan'); });
+  if (huidig){ var oud=huidig; oud.classList.remove('aan'); setTimeout(function(){ if(oud.parentNode) oud.parentNode.removeChild(oud); },1400); }
+  var leeg=document.getElementById('leeg'); if (leeg) leeg.parentNode.removeChild(leeg);
+  huidig = el;
+  function volgende(){
+    f++;
+    while (f<imgs.length && imgs[f].getAttribute('data-kapot')) f++;
+    if (f<imgs.length){ toon(f); timers.push(setTimeout(volgende,duur)); }
+    else { magHerladen() ? location.reload() : speel(); }
+  }
+  timers.push(setTimeout(volgende,duur));
+}
+
+/* ---- herladen: na elke 15 min, zodat nieuwe gegevens/instellingen meekomen ---- */
+var gestart = Date.now();
+function magHerladen(){ return Date.now()-gestart > 15*60*1000; }
+
+/* ---- openingstijden ---- */
+function pad(n){return (n<10?'0':'')+n;}
+function isOpen(){
+  var d = new Date();
+  var datum = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  if ((C.geslotenOp||[]).indexOf(datum)>=0) return false;
+  var blokken = (C.openingstijden||{})[DAGEN[d.getDay()]];
+  if (!blokken) return !C.openingstijden; /* geen instellingen = altijd aan */
+  var nu = pad(d.getHours())+':'+pad(d.getMinutes());
+  for (var i=0;i<blokken.length;i++){ if (nu>=blokken[i][0] && nu<blokken[i][1]) return true; }
+  return false;
+}
+var wasOpen = null;
+function controleer(){
+  var open = isOpen();
+  if (open!==wasOpen){
+    zwart.style.display = open ? 'none' : 'block';
+    if (open){ if (wasOpen===false) { location.reload(); return; } speel(); }
+    else { wis(); }
+    wasOpen = open;
+  }
+}
+if (location.hash==='#altijd') isOpen = function(){return true;};
+controleer();
+setInterval(controleer, 20000);
+})();
+</script>
+</body>
+</html>

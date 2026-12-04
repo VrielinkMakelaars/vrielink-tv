@@ -1,0 +1,36 @@
+VRIELINK TV - HANDLEIDING
+==========================
+
+EENMALIG INSTALLEREN OP DE TV-PC
+1. Download "Vrielink-TV.zip" (staat in de Downloads-map).
+2. Klik er met de RECHTER muisknop op > "Alles uitpakken..." > "Uitpakken".
+3. Open de map die verschijnt en dubbelklik op "Installeer op TV-pc".
+   Krijg je een blauw venster "Windows heeft uw pc beschermd"?
+   Klik op "Meer informatie" en dan op "Toch uitvoeren".
+4. Wacht tot er KLAAR staat (eerste keer 2 tot 5 minuten, hij haalt
+   dan alle foto's op). Daarna start de presentatie vanzelf.
+
+Klaar. Vanaf nu gaat alles vanzelf:
+- Bij het aanzetten van de pc start de presentatie automatisch.
+- Elk uur haalt hij het aanbod van vrielinkmakelaars.nl op:
+  beschikbaar, verkocht onder voorbehoud en verkocht worden vanzelf
+  aangepast (ook bij de nieuwbouwprojecten).
+- Buiten de openingstijden is het scherm zwart (de tv blijft aan).
+  Ma-do 07:00-20:00, vr 07:00-20:00, za 08:00-12:00, zondag dicht.
+- Nieuwe versies van het ontwerp komen vanzelf binnen (via internet).
+
+HANDIG OM TE WETEN
+- Presentatie afsluiten: toets Alt + F4.
+- Weer starten: pc herstarten, of dubbelklik "Start TV" in C:\VrielinkTV
+  (sluit je hem af, dan start hij binnen een uur vanzelf weer op).
+- Nu meteen bijwerken: dubbelklik "Nu bijwerken" in C:\VrielinkTV
+- Tijden of projecten aanpassen: "instellingen.js" in C:\VrielinkTV
+  (openen met Kladblok). Of vraag het gewoon aan Claude.
+- Beeld ligt op zijn kant? Rechtermuisknop op het bureaublad >
+  Beeldscherminstellingen > Stand: "Staand".
+
+AANRADER: AUTOMATISCH INLOGGEN
+Valt de stroom uit of herstart Windows, dan moet de pc zonder wachtwoord
+naar het bureaublad gaan, anders blijft het scherm hangen.
+Windows-toets + R > typ: netplwiz > Enter > vinkje weghalen bij
+"Gebruikers moeten een gebruikersnaam en wachtwoord opgeven" > OK.

@@ -1,0 +1,90 @@
+/* =====================================================================
+   INSTELLINGEN VRIELINK TV
+   Dit bestand mag je openen en aanpassen met Kladblok
+   (rechtermuisknop > Openen met > Kladblok). Na opslaan neemt de tv
+   de wijziging binnen een paar minuten vanzelf over.
+
+   Let op: laat de aanhalingstekens "..." en komma's staan.
+   ===================================================================== */
+
+var INSTELLINGEN = {
+
+  /* ---------- 1. OPENINGSTIJDEN ----------------------------------------
+     Buiten deze tijden is het scherm zwart (de tv blijft gewoon aan).
+     Gesloten op een dag? Zet daar: []
+     Twee blokken op één dag kan ook: [["07:00","12:00"], ["13:00","20:00"]]
+     (Tijden nu: zoals de buren van Visio, gang/wachtkamer.)               */
+  openingstijden: {
+    maandag:   [["07:00", "20:00"]],
+    dinsdag:   [["07:00", "20:00"]],
+    woensdag:  [["07:00", "20:00"]],
+    donderdag: [["07:00", "20:00"]],
+    vrijdag:   [["07:00", "20:00"]],   // nog navragen bij Visio
+    zaterdag:  [["08:00", "12:00"]],
+    zondag:    []
+  },
+
+  /* Losse dagen dat het scherm de hele dag zwart moet zijn
+     (feestdagen e.d.). Schrijfwijze: "jaar-maand-dag".                    */
+  geslotenOp: [
+    "2026-12-25", "2026-12-26", "2027-01-01"
+  ],
+
+
+  /* ---------- 2. TEMPO --------------------------------------------------- */
+  fotosPerWoning: 3,       // hoeveel foto's per woning na elkaar
+  secondenPerFoto: 4,      // 3 foto's x 4 sec = 12 sec per woning
+  secondenPerProject: 16,  // hoe lang een nieuwbouwproject in beeld blijft
+  projectNaElke: 3,        // na elke 3 woningen komt er een project langs
+
+
+  /* ---------- 3. WAT LATEN WE ZIEN -------------------------------------- */
+  toonBeschikbaar: true,
+  toonVerkochtOnderVoorbehoud: true,
+  toonVerkocht: false,     // verkochte woningen (los van projecten) tonen?
+
+
+  /* ---------- 4. NIEUWBOUW / PROJECTEN -----------------------------------
+     Woningen die bij een project horen krijgen geen eigen dia, maar staan
+     samen op één projectdia met per woning de status.
+     De codes ("weidebeek-6") zijn het laatste stuk van het webadres:
+     vrielinkmakelaars.nl/woningen/weidebeek-6/                            */
+  projecten: [
+    {
+      label: "Nieuwbouw",
+      naam: "Weidebeek & Scholtensweg",
+      plaats: "Wesepe",
+      regel: "Appartementen met aardwarmte",
+      woningen: [
+        "weidebeek-6", "weidebeek-8", "weidebeek-10",
+        "weidebeek-12", "weidebeek-14", "weidebeek-16",
+        "scholtensweg-3", "scholtensweg-3-a", "scholtensweg-5",
+        "scholtensweg-5-a", "scholtensweg-7", "scholtensweg-7-a"
+      ]
+    },
+    {
+      label: "Nieuw opgeleverd",
+      naam: "Erasmusstraat",
+      plaats: "Deventer",
+      regel: "Jaren-dertigwoningen, casco opgeleverd",
+      woningen: [ "erasmusstraat-35", "erasmusstraat-37", "erasmusstraat-39" ]
+    }
+  ],
+
+
+  /* ---------- 5. STATUS ZELF OVERSCHRIJVEN -------------------------------
+     Normaal komt de status automatisch van de website.
+     Weet je het eerder (bijv. getekend, bedenktijd loopt)? Zet het hier.
+     Mogelijk: "beschikbaar", "verkocht onder voorbehoud", "verkocht",
+               "verborgen" (helemaal niet tonen)
+     Haal de regel weer weg zodra de website klopt.                        */
+  handmatigeStatus: {
+    // "kosterstraat-10": "verkocht",
+  },
+
+
+  /* ---------- 6. SCHERM -------------------------------------------------
+     Staat het beeld op zijn kant en kun je dat in Windows niet draaien?
+     Zet dan 90 of 270. Normaal: 0                                         */
+  schermDraaien: 0
+};

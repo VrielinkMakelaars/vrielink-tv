@@ -62,8 +62,8 @@ function Eerste($html, $patroon) {
 
 # 0. Nieuwe versie van de presentatie ophalen (GitHub, met reserve-adres), max 1x per uur
 $Bronnen = @(
-    'https://raw.githubusercontent.com/semduineveld342-ctrl/vrielink-tv/main',
-    'https://cdn.jsdelivr.net/gh/semduineveld342-ctrl/vrielink-tv@main'
+    'https://raw.githubusercontent.com/VrielinkMakelaars/vrielink-tv/main',
+    'https://cdn.jsdelivr.net/gh/VrielinkMakelaars/vrielink-tv@main'
 )
 $Stempel = Join-Path $Data 'laatste-updatecheck.txt'
 $Wortel = Split-Path -Parent $Map

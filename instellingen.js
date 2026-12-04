@@ -84,8 +84,9 @@ var INSTELLINGEN = {
     "erasmusstraat-37": "beschikbaar",
     "erasmusstraat-39": "beschikbaar",
     // staat op de website als "ingetrokken tijdelijk", maar staat wel op Funda:
-    "rijksstraatweg-194": "beschikbaar"
-    // voorbeeld: "kosterstraat-10": "verkocht"
+    "rijksstraatweg-194": "beschikbaar",
+    // definitief verkocht, website loopt achter:
+    "kosterstraat-10": "verkocht"
   },
 
 

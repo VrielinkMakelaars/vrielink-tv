@@ -15,30 +15,33 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;cursor:none}
   font-family:"Open Sans",Arial,sans-serif;overflow:hidden;transform-origin:center center}
 .dia{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .dia.aan{opacity:1}
-/* foto */
-.foto{position:absolute;left:0;top:0;width:1080px;overflow:hidden;background:var(--grijs)}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.0);
-  transition:opacity 1.4s ease, transform 9s linear}
-.foto img.aan{opacity:1;transform:scale(1.06)}
-.stippen{position:absolute;left:80px;bottom:36px;display:flex;gap:12px}
-.stippen i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
+/* kop met logo + statusbalk */
+.kop{position:absolute;left:0;top:0;width:1080px;height:250px;display:flex;align-items:center;justify-content:space-between;padding:0 70px}
+.kop img{height:170px}
+.kop .tekstlogo{font:700 56px Montserrat,Arial}
+.kop span{font:600 30px "Open Sans",Arial;color:var(--tekst2)}
+.status{position:absolute;left:0;top:250px;width:1080px;height:140px;display:flex;align-items:center;justify-content:center;
+  font:700 64px/1 Montserrat,Arial;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--blauw)}
+.status.vov{background:var(--oranje);color:var(--blauw);font-size:52px}
+.status.verkocht{background:#5B6773}
+/* foto: altijd de hele foto, lege ruimte gevuld met vervaagde versie */
+.foto{position:absolute;left:0;width:1080px;overflow:hidden;background:var(--blauw)}
+.fr{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.fr.aan{opacity:1}
+.fr .bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(36px) brightness(.8)}
+.fr .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stippen{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;display:flex;gap:14px}
+.stippen i{width:56px;height:6px;border-radius:3px;background:rgba(255,255,255,.5)}
 .stippen i.aan{background:#fff}
-.lint{position:absolute;left:0;top:96px;background:var(--oranje);color:#fff;font:700 34px/1 Montserrat,Arial;
-  padding:22px 40px 22px 80px;letter-spacing:.3px}
-.lint.grijs{background:var(--blauw)}
 /* tekstpaneel */
-.paneel{position:absolute;left:0;right:0;bottom:0;padding:0 80px}
-.plaats{font:600 34px/1 "Open Sans",Arial;color:var(--oranje);margin-bottom:18px}
-h1{font:700 84px/1.04 Montserrat,Arial;letter-spacing:-1px}
-.prijs{font:600 50px/1.1 Montserrat,Arial;margin-top:26px}
-.prijs small{font:400 32px "Open Sans",Arial;color:var(--tekst2);margin-left:10px}
-.kenmerken{font:400 34px/1.3 "Open Sans",Arial;color:var(--tekst2);margin-top:22px}
-.kenmerken b{font-weight:400;color:var(--oranje);margin:0 14px}
-.voet{position:absolute;left:80px;right:80px;bottom:0;height:150px;border-top:2px solid var(--grijs);
-  display:flex;align-items:center;justify-content:space-between}
-.voet img{height:78px}
-.voet .tekstlogo{font:700 40px Montserrat,Arial}
-.voet span{font:400 28px "Open Sans",Arial;color:var(--tekst2)}
+.paneel{position:absolute;left:0;right:0;padding:0 80px}
+.plaats{font:600 40px/1 "Open Sans",Arial;color:var(--oranje);margin-bottom:22px}
+h1{font:700 96px/1.04 Montserrat,Arial;letter-spacing:-1px}
+.prijs{font:600 64px/1.1 Montserrat,Arial;margin-top:30px}
+.prijs small{font:400 38px "Open Sans",Arial;color:var(--tekst2);margin-left:12px}
+.kenmerken{font:400 40px/1.3 "Open Sans",Arial;color:var(--tekst2);margin-top:26px}
+.kenmerken b{font-weight:400;color:var(--oranje);margin:0 16px}
+.web{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:600 32px "Open Sans",Arial;color:var(--tekst2)}
 /* project */
 .lijst{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:40px}
 .lijst.een{grid-template-columns:1fr}
@@ -136,29 +139,32 @@ if (!woningen.length) projecten.forEach(function(x){volgorde.push({type:'project
 /* elk project minstens 1x per ronde */
 while (projecten.length && pi < projecten.length) volgorde.push({type:'project', x:projecten[pi++]});
 
-function voet(){
-  return '<div class="voet">'+(heeftLogo?'<img src="data/logo.png">':'<div class="tekstlogo">Vrielink Makelaars</div>')+
-    '<span>vrielinkmakelaars.nl</span></div>';
+function kop(cls, tekst){
+  return '<div class="kop">'+(heeftLogo?'<img src="data/logo.png">':'<div class="tekstlogo">Vrielink Makelaars</div>')+
+    '<span>vrielinkmakelaars.nl</span></div>'+
+    '<div class="status '+cls+'">'+esc(tekst)+'</div>';
 }
-function fotoBlok(fotos, hoogte, extra){
-  return '<div class="foto" style="height:'+hoogte+'px">'+fotos.map(function(f){return '<img src="'+esc(f)+'">';}).join('')+
-    (fotos.length>1?'<div class="stippen">'+fotos.map(function(){return '<i></i>';}).join('')+'</div>':'')+(extra||'')+'</div>';
+function fotoBlok(fotos, top, hoogte){
+  return '<div class="foto" style="top:'+top+'px;height:'+hoogte+'px">'+fotos.map(function(f){
+      return '<div class="fr"><img class="bg" src="'+esc(f)+'"><img class="fg" src="'+esc(f)+'"></div>';}).join('')+
+    (fotos.length>1?'<div class="stippen">'+fotos.map(function(){return '<i></i>';}).join('')+'</div>':'')+'</div>';
 }
+var STATUSTEKST = {beschikbaar:['','Te koop'], vov:['vov','Verkocht onder voorbehoud'], verkocht:['verkocht','Verkocht'], overig:['','Op aanvraag']};
 
 function maakWoning(w){
-  var s = status(w), pr = prijs(w.prijs);
-  var lint = s==='vov' ? '<div class="lint">Verkocht onder voorbehoud</div>' : s==='verkocht' ? '<div class="lint grijs">Verkocht</div>' : '';
+  var s = status(w), pr = prijs(w.prijs), st = STATUSTEKST[s]||STATUSTEKST.overig;
   var k = [];
   if (w.woonopp && w.woonopp!=='0 m²') k.push(w.woonopp);
   if (w.slaapkamers) k.push(w.slaapkamers+(w.slaapkamers==='1'?' slaapkamer':' slaapkamers'));
   if (w.bouwjaar) k.push('bouwjaar '+w.bouwjaar);
-  return fotoBlok(w.fotos.slice(0,fotosPer), 1300, lint) +
-    '<div class="paneel" style="top:1375px">'+
+  var lang = w.titel.length>18;
+  return kop(st[0], st[1]) + fotoBlok(w.fotos.slice(0,fotosPer), 390, 810) +
+    '<div class="paneel" style="top:1270px">'+
       '<div class="plaats">'+esc(w.plaats)+'</div>'+
-      '<h1'+(w.titel.length>18?' style="font-size:68px"':'')+'>'+esc(w.titel)+'</h1>'+
+      '<h1'+(lang?' style="font-size:76px"':'')+'>'+esc(w.titel)+'</h1>'+
       (w.prijs?'<div class="prijs">'+esc(pr.bedrag)+(pr.cond?'<small>'+esc(pr.cond)+'</small>':'')+'</div>':'')+
       '<div class="kenmerken">'+k.map(esc).join('<b>·</b>')+'</div>'+
-    '</div>'+voet();
+    '</div>';
 }
 
 function maakProject(x){
@@ -168,22 +174,22 @@ function maakProject(x){
   var fotos = [];
   units.forEach(function(w){ if (fotos.length<fotosPer && w.fotos && w.fotos[0]) fotos.push(w.fotos[0]); });
   var een = units.length<=5;
-  var hoogte = een ? 900 : 780;
+  var hoogte = een ? 680 : 560;
   var rijen = units.map(function(w){
     var s = status(w), cls = s==='vov'?'vov':s==='verkocht'?'weg':s==='overig'?'ovr':'';
     var rechts = s==='beschikbaar' ? kort(w.prijs) : s==='vov' ? 'Verkocht o.v.' : s==='verkocht' ? 'Verkocht' : 'Op aanvraag';
     return '<div class="unit '+cls+'"><i class="stip"></i><span class="adr">'+esc(w.titel)+'</span><span class="st">'+esc(rechts)+'</span></div>';
   }).join('');
   var vrij = n.beschikbaar;
-  var sam = vrij ? 'Nog <em>'+vrij+' van '+units.length+'</em> '+(units.length===1?'woning':'woningen')+' beschikbaar'
+  var sam = vrij ? 'Nog <em>'+vrij+' van '+units.length+'</em> '+(units.length===1?'woning':'woningen')+' te koop'
                  : (n.overig===units.length ? 'Informeer naar de mogelijkheden' : 'Alle woningen zijn verkocht');
-  return fotoBlok(fotos, hoogte, p.label?'<div class="lint grijs">'+esc(p.label)+'</div>':'') +
-    '<div class="paneel" style="top:'+(hoogte+60)+'px">'+
+  return kop('', (p.label||'Project')) + fotoBlok(fotos, 390, hoogte) +
+    '<div class="paneel" style="top:'+(390+hoogte+40)+'px">'+
       '<div class="plaats">'+esc(p.plaats||'')+(p.regel?'<span style="color:#5B6773;font-weight:400"> · '+esc(p.regel)+'</span>':'')+'</div>'+
       '<h1 style="font-size:'+(p.naam.length>20?72:84)+'px">'+esc(p.naam)+'</h1>'+
       '<div class="samenvatting">'+sam+'</div>'+
       '<div class="lijst'+(een?' een':'')+'">'+rijen+'</div>'+
-    '</div>'+voet();
+    '</div>';
 }
 
 /* ---- afspelen ---- */
@@ -199,9 +205,9 @@ function speel(){
   el.className='dia';
   el.innerHTML = item.type==='woning' ? maakWoning(item.w) : maakProject(item.x);
   stage.appendChild(el);
-  var imgs = [].slice.call(el.querySelectorAll('.foto img'));
+  var imgs = [].slice.call(el.querySelectorAll('.foto .fr'));
   var stip = [].slice.call(el.querySelectorAll('.stippen i'));
-  imgs.forEach(function(im){ im.onerror=function(){ im.setAttribute('data-kapot','1'); }; });
+  imgs.forEach(function(fr){ var im=fr.querySelector('.fg'); im.onerror=function(){ fr.setAttribute('data-kapot','1'); }; });
   var duur = item.type==='woning' ? fotoSec*1000 : Math.round(projSec*1000/Math.max(1,imgs.length));
   var f = 0;
   function toon(k){

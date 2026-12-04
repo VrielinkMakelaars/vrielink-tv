@@ -9,6 +9,7 @@ systeem/fonts/montserrat-latin-600-normal.woff2
 systeem/fonts/montserrat-latin-700-normal.woff2
 systeem/fonts/open-sans-latin-400-normal.woff2
 systeem/fonts/open-sans-latin-600-normal.woff2
+systeem/funda.js
 systeem/index.html
 systeem/start-tv.ps1
 systeem/verborgen.vbs

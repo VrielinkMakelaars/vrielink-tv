@@ -71,6 +71,7 @@ h1{font:700 96px/1.04 Montserrat,Arial;letter-spacing:-1px}
 <div id="zwart"></div>
 <script src="../instellingen.js"></script>
 <script src="data/woningen.js"></script>
+<script src="funda.js"></script>
 <script>
 (function(){
 var C = window.INSTELLINGEN || {};
@@ -98,7 +99,7 @@ function status(w){
   if (s.indexOf('verborgen')>=0) return 'verborgen';
   if (s.indexOf('voorbehoud')>=0 || s==='verkocht o.v.' || s==='vov' || w.statusKlasse==='vov' && !m) return 'vov';
   if (s.indexOf('verkocht')>=0) return 'verkocht';
-  if (s.indexOf('beschikbaar')>=0 || s.indexOf('te koop')>=0) return 'beschikbaar';
+  if (s.indexOf('beschikbaar')>=0 || s.indexOf('te koop')>=0 || s.indexOf('onder bod')>=0) return 'beschikbaar';
   return 'overig';
 }
 function prijs(p){
@@ -109,6 +110,21 @@ function prijs(p){
 function kort(p){ return prijs(p).bedrag; }
 
 /* ---- dia's opbouwen ---- */
+/* ---- Funda is leidend: lijst, prijzen en foto's van Funda; de website
+        signaleert tussendoor of iets verkocht is ---- */
+var F = window.FUNDA;
+if (F && F.woningen && F.woningen.length && C.fundaLeidend !== false){
+  var site = {}; D.woningen.forEach(function(w){ site[w.slug]=w; });
+  D.woningen = F.woningen.map(function(f){
+    var w = site[f.slug];
+    var st = f.status;
+    if (w && w.statusKlasse==='verkocht') st = 'Verkocht';
+    if (w && w.statusKlasse==='vov' && st==='Beschikbaar') st = 'Verkocht o.v.';
+    return {slug:f.slug, status:st, statusKlasse:'', titel:f.titel, plaats:f.plaats, prijs:f.prijs, woonopp:f.woonopp,
+      slaapkamers:f.slaapkamers, bouwjaar:f.bouwjaar,
+      fotos:(f.fotos||[]).map(function(id){ return 'data/fotos/funda-'+id.replace(/[\/]/g,'-')+'|https://cloud.funda.nl/valentina_media/'+id; })};
+  });
+}
 (C.extraWoningen||[]).forEach(function(x,i){
   D.woningen.push({slug:x.code||('extra-'+i), status:x.status||'beschikbaar', statusKlasse:'', titel:x.titel||'', plaats:x.plaats||'',
     prijs:x.prijs||'', woonopp:x.woonopp||'', slaapkamers:x.slaapkamers?String(x.slaapkamers):'', bouwjaar:x.bouwjaar?String(x.bouwjaar):'', fotos:x.fotos||[]});
@@ -152,7 +168,8 @@ function kop(cls, tekst){
 }
 function fotoBlok(fotos, top, hoogte){
   return '<div class="foto" style="top:'+top+'px;height:'+hoogte+'px">'+fotos.map(function(f){
-      return '<div class="fr"><img class="bg" src="'+esc(f)+'"><img class="fg" src="'+esc(f)+'"></div>';}).join('')+
+      var d = f.split('|'), alt = d[1] ? ' data-alt="'+esc(d[1])+'"' : '';
+      return '<div class="fr"><img class="bg" src="'+esc(d[0])+'"'+alt+'><img class="fg" src="'+esc(d[0])+'"'+alt+'></div>';}).join('')+
     (fotos.length>1?'<div class="stippen">'+fotos.map(function(){return '<i></i>';}).join('')+'</div>':'')+'</div>';
 }
 var STATUSTEKST = {beschikbaar:['','Te koop'], vov:['vov','Verkocht onder voorbehoud'], verkocht:['verkocht','Verkocht'], overig:['','Op aanvraag']};
@@ -213,7 +230,13 @@ function speel(){
   stage.appendChild(el);
   var imgs = [].slice.call(el.querySelectorAll('.foto .fr'));
   var stip = [].slice.call(el.querySelectorAll('.stippen i'));
-  imgs.forEach(function(fr){ var im=fr.querySelector('.fg'); im.onerror=function(){ fr.setAttribute('data-kapot','1'); }; });
+  [].forEach.call(el.querySelectorAll('.fr img'), function(im){
+    im.onerror = function(){
+      var alt = im.getAttribute('data-alt');
+      if (alt){ im.removeAttribute('data-alt'); im.src = alt; }
+      else if (im.className==='fg') im.parentNode.setAttribute('data-kapot','1');
+    };
+  });
   var duur = item.type==='woning' ? fotoSec*1000 : Math.round(projSec*1000/Math.max(1,imgs.length));
   var f = 0;
   function toon(k){

@@ -90,32 +90,24 @@ var INSTELLINGEN = {
   },
 
 
-  /* ---------- 6. WONINGEN DIE (NOG) NIET OP DE WEBSITE STAAN --------------
+  /* ---------- 6. FUNDA LEIDEND -----------------------------------------
+     true = de woningen, prijzen en foto's van Funda (systeem/funda.js);
+     de website meldt tussendoor of iets verkocht is.
+     false = alleen de eigen website gebruiken.                            */
+  fundaLeidend: true,
+
+
+  /* ---------- 7. WONINGEN DIE (NOG) NIET OP DE WEBSITE STAAN --------------
      Deze worden niet automatisch bijgewerkt: verkocht? Pas hier de status
      aan of haal het blok weg. Foto's komen van Funda.                     */
   extraWoningen: [
-    {
-      titel: "Rijksstraatweg 27", plaats: "Olst", prijs: "\u20ac 749.000 k.k.",
-      woonopp: "180 m\u00b2", slaapkamers: 3, status: "beschikbaar",
-      fotos: [
-        "https://cloud.funda.nl/valentina_media/238/501/884.jpg?options=width=1440",
-        "https://cloud.funda.nl/valentina_media/238/501/996.jpg?options=width=1440",
-        "https://cloud.funda.nl/valentina_media/238/501/909.jpg?options=width=1440"
-      ]
-    },
-    {
-      titel: "Rijksstraatweg 75", plaats: "Olst", prijs: "\u20ac 385.000 k.k.",
-      woonopp: "87 m\u00b2", slaapkamers: 2, status: "beschikbaar",
-      fotos: [
-        "https://cloud.funda.nl/valentina_media/237/749/284.jpg?options=width=1440",
-        "https://cloud.funda.nl/valentina_media/237/749/422.jpg?options=width=1440",
-        "https://cloud.funda.nl/valentina_media/237/749/361.jpg?options=width=1440"
-      ]
-    }
+    // voorbeeld:
+    // { titel: "Straat 1", plaats: "Olst", prijs: "€ 400.000 k.k.", woonopp: "100 m²",
+    //   slaapkamers: 3, status: "beschikbaar", fotos: ["https://..."] }
   ],
 
 
-  /* ---------- 7. SCHERM -------------------------------------------------
+  /* ---------- 8. SCHERM -------------------------------------------------
      Staat het beeld op zijn kant en kun je dat in Windows niet draaien?
      Zet dan 90 of 270. Normaal: 0                                         */
   schermDraaien: 0

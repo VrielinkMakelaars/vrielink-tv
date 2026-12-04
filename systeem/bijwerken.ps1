@@ -184,6 +184,21 @@ try {
     }
     if ($woningen.Count -eq 0) { throw 'Geen enkele woningpagina kon gelezen worden' }
 
+    # 2b. Foto's van Funda-woningen (lijst in funda.js) lokaal bewaren
+    $fj = Join-Path $Map 'funda.js'
+    if (Test-Path $fj) {
+        $ft = [IO.File]::ReadAllText($fj)
+        foreach ($m in [regex]::Matches($ft, '"([0-9]+/[0-9]+/[0-9]+_[0-9x]+\.jpg)"')) {
+            $id = $m.Groups[1].Value
+            $naam = 'funda-' + ($id -replace '/','-')
+            $pad = Join-Path $Fotos $naam
+            if (-not (Test-Path $pad)) {
+                try { Download ('https://cloud.funda.nl/valentina_media/' + $id) $pad } catch { Schrijf-Log ('  Funda-foto mislukt ' + $id) }
+            }
+            $gebruikteFotos[$naam] = 1
+        }
+    }
+
     # 3. Logo (eenmalig)
     $logo = Join-Path $Data 'logo.png'
     if (-not (Test-Path $logo)) {

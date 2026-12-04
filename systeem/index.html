@@ -109,6 +109,10 @@ function prijs(p){
 function kort(p){ return prijs(p).bedrag; }
 
 /* ---- dia's opbouwen ---- */
+(C.extraWoningen||[]).forEach(function(x,i){
+  D.woningen.push({slug:x.code||('extra-'+i), status:x.status||'beschikbaar', statusKlasse:'', titel:x.titel||'', plaats:x.plaats||'',
+    prijs:x.prijs||'', woonopp:x.woonopp||'', slaapkamers:x.slaapkamers?String(x.slaapkamers):'', bouwjaar:x.bouwjaar?String(x.bouwjaar):'', fotos:x.fotos||[]});
+});
 var perSlug = {}; D.woningen.forEach(function(w){perSlug[w.slug]=w;});
 var inProject = {};
 var projecten = (C.projecten||[]).map(function(p){

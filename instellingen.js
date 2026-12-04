@@ -13,13 +13,13 @@ var INSTELLINGEN = {
      Buiten deze tijden is het scherm zwart (de tv blijft gewoon aan).
      Gesloten op een dag? Zet daar: []
      Twee blokken op één dag kan ook: [["07:00","12:00"], ["13:00","20:00"]]
-     (Tijden nu: zoals de buren van Visio, gang/wachtkamer.)               */
+     (Tijden nu: zoals de fysio naast ons, gang/wachtkamer.)                   */
   openingstijden: {
     maandag:   [["07:00", "20:00"]],
     dinsdag:   [["07:00", "20:00"]],
     woensdag:  [["07:00", "20:00"]],
     donderdag: [["07:00", "20:00"]],
-    vrijdag:   [["07:00", "20:00"]],   // nog navragen bij Visio
+    vrijdag:   [["07:00", "17:00"]],
     zaterdag:  [["08:00", "12:00"]],
     zondag:    []
   },
@@ -79,7 +79,11 @@ var INSTELLINGEN = {
                "verborgen" (helemaal niet tonen)
      Haal de regel weer weg zodra de website klopt.                        */
   handmatigeStatus: {
-    // "kosterstraat-10": "verkocht",
+    // Erasmusstraat staat op de website als "ingetrokken", maar is wel te koop:
+    "erasmusstraat-35": "beschikbaar",
+    "erasmusstraat-37": "beschikbaar",
+    "erasmusstraat-39": "beschikbaar"
+    // voorbeeld: "kosterstraat-10": "verkocht"
   },
 
 

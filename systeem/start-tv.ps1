@@ -19,10 +19,23 @@ Get-CimInstance Win32_Process -Filter "Name='chrome.exe' OR Name='msedge.exe'" -
   ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 Start-Sleep -Seconds 2
 
+# Vertaalbalk (Google Translate) uitzetten in het presentatieprofiel
+try {
+  $prefMap = Join-Path $Profiel 'Default'
+  New-Item -ItemType Directory -Force -Path $prefMap | Out-Null
+  $pref = Join-Path $prefMap 'Preferences'
+  $json = '{}'
+  if (Test-Path $pref) { $json = [IO.File]::ReadAllText($pref) }
+  $obj = $json | ConvertFrom-Json
+  $obj | Add-Member -NotePropertyName translate -NotePropertyValue ([pscustomobject]@{ enabled = $false }) -Force
+  $obj | Add-Member -NotePropertyName intl -NotePropertyValue ([pscustomobject]@{ accept_languages = 'nl,en'; selected_languages = 'nl,en' }) -Force
+  [IO.File]::WriteAllText($pref, ($obj | ConvertTo-Json -Depth 50 -Compress), (New-Object System.Text.UTF8Encoding($false)))
+} catch { }
+
 $argumenten = @(
   '--kiosk', $Pagina,
   "--user-data-dir=`"$Profiel`"",
-  '--no-first-run', '--no-default-browser-check', '--noerrdialogs',
+  '--lang=nl', '--no-first-run', '--no-default-browser-check', '--noerrdialogs',
   '--disable-session-crashed-bubble', '--disable-infobars', '--disable-translate',
   '--disable-features=Translate,TranslateUI', '--overscroll-history-navigation=0',
   '--disable-pinch', '--autoplay-policy=no-user-gesture-required',

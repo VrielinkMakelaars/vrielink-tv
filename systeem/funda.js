@@ -1,7 +1,7 @@
 /* Woningen zoals ze op Funda staan (kantoor Vrielink Makelaars).
    Wordt bijgewerkt door Claude; niet zelf aanpassen. */
 window.FUNDA = {
- "bijgewerkt": "2026-12-04 12:44",
+ "bijgewerkt": "2026-12-09 08:27",
  "woningen": [
   {
    "slug": "ceintuurbaan-5",
@@ -68,7 +68,7 @@ window.FUNDA = {
    "titel": "Heggemus 14",
    "plaats": "Olst",
    "prijs": "€ 558.000 k.k.",
-   "status": "Beschikbaar",
+   "status": "Verkocht o.v.",
    "woonopp": "152 m²",
    "slaapkamers": "4",
    "bouwjaar": "1997",
@@ -316,21 +316,6 @@ window.FUNDA = {
     "238/433/768_1440x960.jpg",
     "238/433/763_1440x960.jpg",
     "238/433/672_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "kortricklaan-115",
-   "titel": "Kortricklaan 115",
-   "plaats": "Olst",
-   "prijs": "€ 375.000 k.k.",
-   "status": "Verkocht o.v.",
-   "woonopp": "111 m²",
-   "slaapkamers": "4",
-   "bouwjaar": "1986",
-   "fotos": [
-    "235/657/828_1440x960.jpg",
-    "235/657/790_1440x960.jpg",
-    "235/657/815_1440x960.jpg"
    ]
   }
  ]

@@ -41,7 +41,8 @@ var INSTELLINGEN = {
   /* ---------- 3. WAT LATEN WE ZIEN -------------------------------------- */
   toonBeschikbaar: true,
   toonVerkochtOnderVoorbehoud: true,
-  toonVerkocht: false,     // verkochte woningen (los van projecten) tonen?
+  toonVerkocht: false,
+  verkochtDagenTonen: 30, // definitief verkocht: nog zoveel dagen tonen
 
 
   /* ---------- 4. NIEUWBOUW / PROJECTEN -----------------------------------
@@ -63,10 +64,10 @@ var INSTELLINGEN = {
       ]
     },
     {
-      label: "Nieuw opgeleverd",
-      naam: "Erasmusstraat",
+      label: "Renovatieproject",
+      naam: "Erasmushof",
       plaats: "Deventer",
-      regel: "Jaren-dertigwoningen, casco opgeleverd",
+      regel: "Erasmusstraat, casco oplevering",
       woningen: [ "erasmusstraat-35", "erasmusstraat-37", "erasmusstraat-39" ]
     }
   ],

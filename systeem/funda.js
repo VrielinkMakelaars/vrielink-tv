@@ -317,6 +317,36 @@ window.FUNDA = {
     "238/433/763_1440x960.jpg",
     "238/433/672_1440x960.jpg"
    ]
+  },
+  {
+   "slug": "kortricklaan-115",
+   "titel": "Kortricklaan 115",
+   "plaats": "Olst",
+   "prijs": "€ 375.000 k.k.",
+   "status": "Verkocht",
+   "woonopp": "111 m²",
+   "slaapkamers": "4",
+   "bouwjaar": "1986",
+   "fotos": [
+    "235/657/828_1440x960.jpg",
+    "235/657/790_1440x960.jpg",
+    "235/657/815_1440x960.jpg"
+   ],
+   "verkochtSinds": "2026-12-09"
+  },
+  {
+   "slug": "kosterstraat-10",
+   "titel": "Kosterstraat 10",
+   "plaats": "Deventer",
+   "prijs": "€ 399.000 k.k.",
+   "status": "Verkocht",
+   "woonopp": "96 m²",
+   "slaapkamers": "3",
+   "bouwjaar": "1962",
+   "fotos": [
+    "https://www.vrielinkmakelaars.nl/wp-content/uploads/2026/09/292149227.jpg"
+   ],
+   "verkochtSinds": "2026-12-04"
   }
  ]
 };

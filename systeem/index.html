@@ -120,9 +120,9 @@ if (F && F.woningen && F.woningen.length && C.fundaLeidend !== false){
     var st = f.status;
     if (w && w.statusKlasse==='verkocht') st = 'Verkocht';
     if (w && w.statusKlasse==='vov' && st==='Beschikbaar') st = 'Verkocht o.v.';
-    return {slug:f.slug, status:st, statusKlasse:'', titel:f.titel, plaats:f.plaats, prijs:f.prijs, woonopp:f.woonopp,
+    return {slug:f.slug, status:st, statusKlasse:'', verkochtSinds:f.verkochtSinds||'', vanFunda:true, titel:f.titel, plaats:f.plaats, prijs:f.prijs, woonopp:f.woonopp,
       slaapkamers:f.slaapkamers, bouwjaar:f.bouwjaar,
-      fotos:(f.fotos||[]).map(function(id){ return 'data/fotos/funda-'+id.replace(/[\/]/g,'-')+'|https://cloud.funda.nl/valentina_media/'+id; })};
+      fotos:(f.fotos||[]).map(function(id){ return /^https?:/.test(id) ? id : 'data/fotos/funda-'+id.replace(/[\/]/g,'-')+'|https://cloud.funda.nl/valentina_media/'+id; })};
   });
 }
 (C.extraWoningen||[]).forEach(function(x,i){
@@ -143,9 +143,16 @@ var woningen = D.woningen.filter(function(w){
   if (!w.fotos || !w.fotos.length) return false;
   if (s==='beschikbaar') return C.toonBeschikbaar!==false;
   if (s==='vov') return C.toonVerkochtOnderVoorbehoud!==false;
-  if (s==='verkocht') return !!C.toonVerkocht;
+  if (s==='verkocht') return !!C.toonVerkocht || recentVerkocht(w);
   return false;
 });
+/* verkochte woningen nog een tijdje laten zien (instelling verkochtDagenTonen) */
+function recentVerkocht(w){
+  if (!w.vanFunda) return false;
+  if (!w.verkochtSinds) return true;   /* nog op Funda maar volgens website verkocht */
+  var dagen = (Date.now() - new Date(w.verkochtSinds+'T12:00:00').getTime())/864e5;
+  return dagen <= (C.verkochtDagenTonen==null ? 30 : +C.verkochtDagenTonen);
+}
 
 var fotosPer = Math.max(1, +C.fotosPerWoning||3);
 var fotoSec = Math.max(2, +C.secondenPerFoto||4);
@@ -204,7 +211,7 @@ function maakProject(x){
     return '<div class="unit '+cls+'"><i class="stip"></i><span class="adr">'+esc(w.titel)+'</span><span class="st">'+esc(rechts)+'</span></div>';
   }).join('');
   var vrij = n.beschikbaar;
-  var sam = vrij ? 'Nog <em>'+vrij+' van '+units.length+'</em> '+(units.length===1?'woning':'woningen')+' te koop'
+  var sam = vrij ? (vrij===1 ? 'Nog <em>1 woning</em> beschikbaar' : 'Nog <em>enkele woningen</em> beschikbaar')
                  : (n.overig===units.length ? 'Informeer naar de mogelijkheden' : 'Alle woningen zijn verkocht');
   return kop('', (p.label||'Project')) + fotoBlok(fotos, 390, hoogte) +
     '<div class="paneel" style="top:'+(390+hoogte+40)+'px">'+

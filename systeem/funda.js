@@ -1,7 +1,8 @@
 /* Woningen zoals ze op Funda staan (kantoor Vrielink Makelaars).
+   Van Funda verdwenen woningen blijven 30 dagen als "Verkocht" staan.
    Wordt bijgewerkt door Claude; niet zelf aanpassen. */
 window.FUNDA = {
- "bijgewerkt": "2026-12-09 08:27",
+ "bijgewerkt": "2026-12-22 08:27",
  "woningen": [
   {
    "slug": "ceintuurbaan-5",
@@ -64,21 +65,6 @@ window.FUNDA = {
    ]
   },
   {
-   "slug": "heggemus-14",
-   "titel": "Heggemus 14",
-   "plaats": "Olst",
-   "prijs": "€ 558.000 k.k.",
-   "status": "Verkocht o.v.",
-   "woonopp": "152 m²",
-   "slaapkamers": "4",
-   "bouwjaar": "1997",
-   "fotos": [
-    "238/130/152_1440x960.jpg",
-    "238/130/176_1440x960.jpg",
-    "238/130/168_1440x960.jpg"
-   ]
-  },
-  {
    "slug": "rijksstraatweg-75",
    "titel": "Rijksstraatweg 75",
    "plaats": "Olst",
@@ -94,93 +80,18 @@ window.FUNDA = {
    ]
   },
   {
-   "slug": "scholtensweg-7-a",
-   "titel": "Scholtensweg 7-A",
+   "slug": "scholtensweg-3-a",
+   "titel": "Scholtensweg 3-A",
    "plaats": "Wesepe",
-   "prijs": "€ 345.000 v.o.n.",
+   "prijs": "€ 325.000 v.o.n.",
    "status": "Beschikbaar",
-   "woonopp": "65 m²",
+   "woonopp": "59 m²",
    "slaapkamers": "1",
    "bouwjaar": "2026",
    "fotos": [
-    "236/052/431_1440x960.jpg",
-    "236/052/496_1440x960.jpg",
-    "236/052/484_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "weidebeek-6",
-   "titel": "Weidebeek 6",
-   "plaats": "Wesepe",
-   "prijs": "€ 385.000 v.o.n.",
-   "status": "Beschikbaar",
-   "woonopp": "96 m²",
-   "slaapkamers": "2",
-   "bouwjaar": "2026",
-   "fotos": [
-    "236/045/880_1440x960.jpg",
-    "236/045/861_1440x960.jpg",
-    "236/045/874_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "weidebeek-8",
-   "titel": "Weidebeek 8",
-   "plaats": "Wesepe",
-   "prijs": "€ 365.000 v.o.n.",
-   "status": "Beschikbaar",
-   "woonopp": "83 m²",
-   "slaapkamers": "2",
-   "bouwjaar": "2026",
-   "fotos": [
-    "236/047/754_1440x960.jpg",
-    "236/047/762_1440x960.jpg",
-    "236/047/802_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "weidebeek-10",
-   "titel": "Weidebeek 10",
-   "plaats": "Wesepe",
-   "prijs": "€ 365.000 v.o.n.",
-   "status": "Beschikbaar",
-   "woonopp": "83 m²",
-   "slaapkamers": "2",
-   "bouwjaar": "2026",
-   "fotos": [
-    "236/047/780_1440x960.jpg",
-    "236/047/818_1440x960.jpg",
-    "236/047/808_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "weidebeek-12",
-   "titel": "Weidebeek 12",
-   "plaats": "Wesepe",
-   "prijs": "€ 385.000 v.o.n.",
-   "status": "Beschikbaar",
-   "woonopp": "97 m²",
-   "slaapkamers": "2",
-   "bouwjaar": "2026",
-   "fotos": [
-    "236/047/900_1440x960.jpg",
-    "236/047/869_1440x960.jpg",
-    "236/047/887_1440x960.jpg"
-   ]
-  },
-  {
-   "slug": "weidebeek-14",
-   "titel": "Weidebeek 14",
-   "plaats": "Wesepe",
-   "prijs": "€ 365.000 v.o.n.",
-   "status": "Beschikbaar",
-   "woonopp": "83 m²",
-   "slaapkamers": "2",
-   "bouwjaar": "2026",
-   "fotos": [
-    "236/048/254_1440x960.jpg",
-    "236/048/081_1440x960.jpg",
-    "236/048/191_1440x960.jpg"
+    "239/190/291_1440x960.jpg",
+    "239/190/309_1440x960.jpg",
+    "239/190/266_1440x960.jpg"
    ]
   },
   {
@@ -193,39 +104,69 @@ window.FUNDA = {
    "slaapkamers": "2",
    "bouwjaar": "2026",
    "fotos": [
-    "236/048/280_1440x960.jpg",
-    "236/048/468_1440x960.jpg",
-    "236/048/410_1440x960.jpg"
+    "239/159/741_1440x960.jpg",
+    "239/159/863_1440x960.jpg",
+    "239/159/723_1440x960.jpg"
    ]
   },
   {
-   "slug": "scholtensweg-5-a",
-   "titel": "Scholtensweg 5-A",
+   "slug": "weidebeek-14",
+   "titel": "Weidebeek 14",
    "plaats": "Wesepe",
-   "prijs": "€ 345.000 v.o.n.",
+   "prijs": "€ 365.000 v.o.n.",
    "status": "Beschikbaar",
-   "woonopp": "65 m²",
-   "slaapkamers": "1",
+   "woonopp": "83 m²",
+   "slaapkamers": "2",
    "bouwjaar": "2026",
    "fotos": [
-    "236/052/321_1440x960.jpg",
-    "236/052/318_1440x960.jpg",
-    "236/052/329_1440x960.jpg"
+    "239/159/810_1440x960.jpg",
+    "239/159/770_1440x960.jpg",
+    "239/159/751_1440x960.jpg"
    ]
   },
   {
-   "slug": "scholtensweg-7",
-   "titel": "Scholtensweg 7",
+   "slug": "weidebeek-12",
+   "titel": "Weidebeek 12",
    "plaats": "Wesepe",
-   "prijs": "€ 325.000 v.o.n.",
+   "prijs": "€ 385.000 v.o.n.",
    "status": "Beschikbaar",
-   "woonopp": "59 m²",
-   "slaapkamers": "1",
+   "woonopp": "97 m²",
+   "slaapkamers": "2",
    "bouwjaar": "2026",
    "fotos": [
-    "236/048/542_1440x960.jpg",
-    "236/048/564_1440x960.jpg",
-    "236/048/533_1440x960.jpg"
+    "239/159/848_1440x960.jpg",
+    "239/159/705_1440x960.jpg",
+    "239/159/781_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "weidebeek-8",
+   "titel": "Weidebeek 8",
+   "plaats": "Wesepe",
+   "prijs": "€ 365.000 v.o.n.",
+   "status": "Beschikbaar",
+   "woonopp": "83 m²",
+   "slaapkamers": "2",
+   "bouwjaar": "2026",
+   "fotos": [
+    "239/159/802_1440x960.jpg",
+    "239/159/718_1440x960.jpg",
+    "239/159/790_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "weidebeek-10",
+   "titel": "Weidebeek 10",
+   "plaats": "Wesepe",
+   "prijs": "€ 365.000 v.o.n.",
+   "status": "Beschikbaar",
+   "woonopp": "83 m²",
+   "slaapkamers": "2",
+   "bouwjaar": "2026",
+   "fotos": [
+    "239/159/761_1440x960.jpg",
+    "239/159/769_1440x960.jpg",
+    "239/159/815_1440x960.jpg"
    ]
   },
   {
@@ -238,9 +179,24 @@ window.FUNDA = {
    "slaapkamers": "1",
    "bouwjaar": "2026",
    "fotos": [
-    "236/051/022_1440x960.jpg",
-    "236/051/047_1440x960.jpg",
-    "236/051/053_1440x960.jpg"
+    "239/159/661_1440x960.jpg",
+    "239/159/618_1440x960.jpg",
+    "239/159/702_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "scholtensweg-5-a",
+   "titel": "Scholtensweg 5-A",
+   "plaats": "Wesepe",
+   "prijs": "€ 345.000 v.o.n.",
+   "status": "Beschikbaar",
+   "woonopp": "65 m²",
+   "slaapkamers": "1",
+   "bouwjaar": "2026",
+   "fotos": [
+    "239/159/812_1440x960.jpg",
+    "239/159/783_1440x960.jpg",
+    "239/159/829_1440x960.jpg"
    ]
   },
   {
@@ -253,14 +209,14 @@ window.FUNDA = {
    "slaapkamers": "1",
    "bouwjaar": "2026",
    "fotos": [
-    "236/051/449_1440x960.jpg",
-    "236/051/573_1440x960.jpg",
-    "236/051/536_1440x960.jpg"
+    "239/159/749_1440x960.jpg",
+    "239/159/778_1440x960.jpg",
+    "239/159/740_1440x960.jpg"
    ]
   },
   {
-   "slug": "scholtensweg-3-a",
-   "titel": "Scholtensweg 3-A",
+   "slug": "scholtensweg-7",
+   "titel": "Scholtensweg 7",
    "plaats": "Wesepe",
    "prijs": "€ 325.000 v.o.n.",
    "status": "Beschikbaar",
@@ -268,9 +224,54 @@ window.FUNDA = {
    "slaapkamers": "1",
    "bouwjaar": "2026",
    "fotos": [
-    "236/051/155_1440x960.jpg",
-    "236/051/199_1440x960.jpg",
-    "236/051/074_1440x960.jpg"
+    "239/159/743_1440x960.jpg",
+    "239/159/834_1440x960.jpg",
+    "239/159/849_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "scholtensweg-7-a",
+   "titel": "Scholtensweg 7-A",
+   "plaats": "Wesepe",
+   "prijs": "€ 345.000 v.o.n.",
+   "status": "Beschikbaar",
+   "woonopp": "65 m²",
+   "slaapkamers": "1",
+   "bouwjaar": "2026",
+   "fotos": [
+    "239/159/835_1440x960.jpg",
+    "239/159/720_1440x960.jpg",
+    "239/159/772_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "weidebeek-6",
+   "titel": "Weidebeek 6",
+   "plaats": "Wesepe",
+   "prijs": "€ 385.000 v.o.n.",
+   "status": "Beschikbaar",
+   "woonopp": "96 m²",
+   "slaapkamers": "2",
+   "bouwjaar": "2026",
+   "fotos": [
+    "239/159/801_1440x960.jpg",
+    "239/159/818_1440x960.jpg",
+    "239/159/748_1440x960.jpg"
+   ]
+  },
+  {
+   "slug": "heggemus-14",
+   "titel": "Heggemus 14",
+   "plaats": "Olst",
+   "prijs": "€ 558.000 k.k.",
+   "status": "Verkocht o.v.",
+   "woonopp": "152 m²",
+   "slaapkamers": "4",
+   "bouwjaar": "1997",
+   "fotos": [
+    "238/130/152_1440x960.jpg",
+    "238/130/176_1440x960.jpg",
+    "238/130/168_1440x960.jpg"
    ]
   },
   {
@@ -278,7 +279,7 @@ window.FUNDA = {
    "titel": "Erasmusstraat 39",
    "plaats": "Deventer",
    "prijs": "€ 365.000 k.k.",
-   "status": "Beschikbaar",
+   "status": "Verkocht",
    "woonopp": "91 m²",
    "slaapkamers": "2",
    "bouwjaar": "1933",
@@ -286,14 +287,15 @@ window.FUNDA = {
     "238/441/333_1440x960.jpg",
     "238/441/355_1440x960.jpg",
     "238/441/394_1440x960.jpg"
-   ]
+   ],
+   "verkochtSinds": "2026-12-22"
   },
   {
    "slug": "erasmusstraat-35",
    "titel": "Erasmusstraat 35",
    "plaats": "Deventer",
    "prijs": "€ 360.000 k.k.",
-   "status": "Beschikbaar",
+   "status": "Verkocht",
    "woonopp": "90 m²",
    "slaapkamers": "2",
    "bouwjaar": "1933",
@@ -301,14 +303,15 @@ window.FUNDA = {
     "238/441/100_1440x960.jpg",
     "238/441/207_1440x960.jpg",
     "238/441/196_1440x960.jpg"
-   ]
+   ],
+   "verkochtSinds": "2026-12-22"
   },
   {
    "slug": "erasmusstraat-37",
    "titel": "Erasmusstraat 37",
    "plaats": "Deventer",
    "prijs": "€ 375.000 k.k.",
-   "status": "Beschikbaar",
+   "status": "Verkocht",
    "woonopp": "99 m²",
    "slaapkamers": "2",
    "bouwjaar": "1933",
@@ -316,7 +319,8 @@ window.FUNDA = {
     "238/433/768_1440x960.jpg",
     "238/433/763_1440x960.jpg",
     "238/433/672_1440x960.jpg"
-   ]
+   ],
+   "verkochtSinds": "2026-12-22"
   },
   {
    "slug": "kortricklaan-115",
